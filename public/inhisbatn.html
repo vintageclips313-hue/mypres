@@ -332,6 +332,56 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   letter-spacing: 0.01em;
 }
 
+.fs-btn {
+  position: absolute;
+  right: clamp(24px, 3.6vw, 48px);
+  bottom: clamp(20px, 3vh, 36px);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  direction: rtl;
+  padding: 9px 16px;
+  border: 1px solid rgba(156, 61, 30, 0.28);
+  border-radius: 10px;
+  background: rgba(253, 250, 245, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.05vw, 16px);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 22px -14px rgba(52, 28, 16, 0.35);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.fs-btn:hover {
+  background: rgba(255, 253, 248, 0.94);
+  border-color: rgba(156, 61, 30, 0.5);
+  color: var(--accent);
+}
+
+.fs-btn:active {
+  transform: scale(0.97);
+}
+
+.fs-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.fs-btn__icon {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+}
+
+.fs-btn__icon--exit { display: none; }
+.fs-btn.is-fs .fs-btn__icon--enter { display: none; }
+.fs-btn.is-fs .fs-btn__icon--exit { display: block; }
+
 /* ============================================================
    ٢. صفحة فكرة المسابقة + بطاقة المثال الفاخرة (بلا دوائر أو ألوان غريبة)
    ============================================================ */
@@ -526,7 +576,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .folio__label {
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: clamp(15px, 1.2vw, 18px);
+  font-size: clamp(20px, 1.65vw, 26px);
   color: var(--ink-muted);
   letter-spacing: 0.01em;
 }
@@ -534,7 +584,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .folio__num {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(38px, 3.6vw, 56px);
+  font-size: clamp(50px, 4.9vw, 76px);
   line-height: 0.9;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -594,10 +644,10 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(56px, 8.8vw, 152px);
-  line-height: 1.24;
+  font-size: clamp(68px, 10.8vw, 186px);
+  line-height: 1.22;
   color: var(--ink);
-  max-width: 14.5ch;
+  max-width: 15ch;
   text-wrap: balance;
 }
 
@@ -633,7 +683,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 }
 
 .q-center--with-art .q-clue {
-  font-size: clamp(48px, 6.8vw, 118px);
+  font-size: clamp(58px, 8.4vw, 144px);
   max-width: 11.5ch;
   text-align: right;
 }
@@ -690,7 +740,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   justify-content: center;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(92px, 15.2vw, 248px);
+  font-size: clamp(112px, 18.2vw, 296px);
   line-height: 1.18;
   direction: rtl;
   white-space: nowrap;
@@ -977,7 +1027,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
     gap: clamp(16px, 3vh, 32px);
   }
   .q-art-copy { flex: 0 0 auto; justify-content: center; }
-  .q-center--with-art .q-clue { text-align: center; max-width: 14ch; font-size: clamp(42px, 7.6vw, 76px); }
+  .q-center--with-art .q-clue { text-align: center; max-width: 14ch; font-size: clamp(50px, 8.8vw, 90px); }
   .q-art { flex: 0 0 auto; width: clamp(210px, 42vw, 310px); }
   .q-art--logo { width: clamp(180px, 34vw, 240px); }
   .q-art__img { max-height: 44vh; }
@@ -995,14 +1045,16 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   .hero-credit { left: 18px; bottom: 18px; gap: 8px; }
   .hero-credit__avatar { width: 32px; height: 32px; }
   .hero-credit__user { font-size: 13px; }
-  .q-clue { font-size: clamp(42px, 11vw, 66px); }
-  .q-center--with-art .q-clue { font-size: clamp(36px, 9.5vw, 54px); }
+  .fs-btn { right: 18px; bottom: 18px; padding: 7px 12px; font-size: 13px; gap: 6px; }
+  .fs-btn__icon { width: 15px; height: 15px; flex-basis: 15px; }
+  .q-clue { font-size: clamp(48px, 12.6vw, 78px); }
+  .q-center--with-art .q-clue { font-size: clamp(42px, 11vw, 64px); }
   .q-art { width: clamp(190px, 56vw, 250px); }
   .q-art--logo { width: clamp(160px, 48vw, 210px); }
   .q-art__img { max-height: 38vh; }
-  .morph-stage { font-size: clamp(58px, 16vw, 98px); }
-  .folio__num { font-size: 32px; }
-  .folio__label { font-size: 14px; }
+  .morph-stage { font-size: clamp(68px, 18vw, 114px); }
+  .folio__num { font-size: 42px; }
+  .folio__label { font-size: 17px; }
   .tline { font-size: clamp(19px, 5vw, 24px); }
   .watch-title { font-size: clamp(44px, 12vw, 60px); }
   .watch-table {
@@ -1406,6 +1458,66 @@ function attachMorphController(stageEl, answer, opts = {}) {
 /* ============================================================
    ١. الصفحة الرئيسية — العنوان: في بطنه فقط (والعبور عبر فجوة الطاء)
    ============================================================ */
+function isFullscreen() {
+  return !!(document.fullscreenElement || document.webkitFullscreenElement);
+}
+
+function toggleFullscreen() {
+  try {
+    if (isFullscreen()) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) {
+        const res = exit.call(document);
+        if (res && res.catch) res.catch(() => {});
+      }
+    } else {
+      const root = document.documentElement;
+      const req = root.requestFullscreen || root.webkitRequestFullscreen;
+      if (req) {
+        const res = req.call(root);
+        if (res && res.catch) res.catch(() => {});
+      }
+    }
+  } catch (e) {}
+}
+
+function syncFullscreenButtons() {
+  const on = isFullscreen();
+  $$('[data-fs-btn]').forEach((btn) => {
+    btn.classList.toggle('is-fs', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? 'خروج من ملء الشاشة' : 'ملء الشاشة');
+    const label = $('[data-fs-label]', btn);
+    if (label) label.textContent = on ? 'خروج من ملء الشاشة' : 'ملء الشاشة';
+  });
+}
+
+function fullscreenBtnHTML() {
+  const on = isFullscreen();
+  return `
+    <button type="button" class="fs-btn${on ? ' is-fs' : ''}" data-fs-btn aria-pressed="${on ? 'true' : 'false'}" aria-label="${on ? 'خروج من ملء الشاشة' : 'ملء الشاشة'}">
+      <svg class="fs-btn__icon fs-btn__icon--enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/>
+      </svg>
+      <svg class="fs-btn__icon fs-btn__icon--exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 4v4a1 1 0 0 1-1 1H4M15 4v4a1 1 0 0 0 1 1h4M9 20v-4a1 1 0 0 0-1-1H4M15 20v-4a1 1 0 0 1 1-1h4"/>
+      </svg>
+      <span data-fs-label>${on ? 'خروج من ملء الشاشة' : 'ملء الشاشة'}</span>
+    </button>`;
+}
+
+function bindFullscreenButton(scope) {
+  const btn = $('[data-fs-btn]', scope);
+  if (!btn) return;
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleFullscreen();
+  });
+}
+
+document.addEventListener('fullscreenchange', syncFullscreenButtons);
+document.addEventListener('webkitfullscreenchange', syncFullscreenButtons);
+
 function buildTitleSlide() {
   const el = document.createElement('section');
   el.className = 'slide slide--title';
@@ -1422,7 +1534,9 @@ function buildTitleSlide() {
         <img class="hero-credit__avatar" src="${ASSETS.rabie}" alt="">
         <span class="hero-credit__user">@rabieeliraqi</span>
       </div>
+      ${fullscreenBtnHTML()}
     </div>`;
+  bindFullscreenButton(el);
   return el;
 }
 
@@ -1899,9 +2013,11 @@ function buildThanksSlide() {
           ${sign}
         </div>
       </div>
+      ${fullscreenBtnHTML()}
     </div>
     <audio preload="auto" src="${ASSETS.audio}"></audio>`;
 
+  bindFullscreenButton(el);
   const audio = $('audio', el);
   const narration = $('.thanks-full__narration', el);
   const tokens = $$('.tw', el).map((node) => ({
@@ -2160,6 +2276,7 @@ window.addEventListener('keydown', (e) => {
 
 deck.addEventListener('pointerdown', (e) => {
   if (e.pointerType === 'mouse' || transition || !activeEl) return;
+  if (e.target && e.target.closest && e.target.closest('button')) return;
   drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, axis: null, t0: performance.now() };
 });
 

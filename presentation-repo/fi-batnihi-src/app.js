@@ -344,6 +344,66 @@ function attachMorphController(stageEl, answer, opts = {}) {
 /* ============================================================
    ١. الصفحة الرئيسية — العنوان: في بطنه فقط (والعبور عبر فجوة الطاء)
    ============================================================ */
+function isFullscreen() {
+  return !!(document.fullscreenElement || document.webkitFullscreenElement);
+}
+
+function toggleFullscreen() {
+  try {
+    if (isFullscreen()) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) {
+        const res = exit.call(document);
+        if (res && res.catch) res.catch(() => {});
+      }
+    } else {
+      const root = document.documentElement;
+      const req = root.requestFullscreen || root.webkitRequestFullscreen;
+      if (req) {
+        const res = req.call(root);
+        if (res && res.catch) res.catch(() => {});
+      }
+    }
+  } catch (e) {}
+}
+
+function syncFullscreenButtons() {
+  const on = isFullscreen();
+  $$('[data-fs-btn]').forEach((btn) => {
+    btn.classList.toggle('is-fs', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? 'خروج من ملء الشاشة' : 'ملء الشاشة');
+    const label = $('[data-fs-label]', btn);
+    if (label) label.textContent = on ? 'خروج من ملء الشاشة' : 'ملء الشاشة';
+  });
+}
+
+function fullscreenBtnHTML() {
+  const on = isFullscreen();
+  return `
+    <button type="button" class="fs-btn${on ? ' is-fs' : ''}" data-fs-btn aria-pressed="${on ? 'true' : 'false'}" aria-label="${on ? 'خروج من ملء الشاشة' : 'ملء الشاشة'}">
+      <svg class="fs-btn__icon fs-btn__icon--enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/>
+      </svg>
+      <svg class="fs-btn__icon fs-btn__icon--exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 4v4a1 1 0 0 1-1 1H4M15 4v4a1 1 0 0 0 1 1h4M9 20v-4a1 1 0 0 0-1-1H4M15 20v-4a1 1 0 0 1 1-1h4"/>
+      </svg>
+      <span data-fs-label>${on ? 'خروج من ملء الشاشة' : 'ملء الشاشة'}</span>
+    </button>`;
+}
+
+function bindFullscreenButton(scope) {
+  const btn = $('[data-fs-btn]', scope);
+  if (!btn) return;
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleFullscreen();
+  });
+}
+
+document.addEventListener('fullscreenchange', syncFullscreenButtons);
+document.addEventListener('webkitfullscreenchange', syncFullscreenButtons);
+
 function buildTitleSlide() {
   const el = document.createElement('section');
   el.className = 'slide slide--title';
@@ -360,7 +420,9 @@ function buildTitleSlide() {
         <img class="hero-credit__avatar" src="${ASSETS.rabie}" alt="">
         <span class="hero-credit__user">@rabieeliraqi</span>
       </div>
+      ${fullscreenBtnHTML()}
     </div>`;
+  bindFullscreenButton(el);
   return el;
 }
 
@@ -837,9 +899,11 @@ function buildThanksSlide() {
           ${sign}
         </div>
       </div>
+      ${fullscreenBtnHTML()}
     </div>
     <audio preload="auto" src="${ASSETS.audio}"></audio>`;
 
+  bindFullscreenButton(el);
   const audio = $('audio', el);
   const narration = $('.thanks-full__narration', el);
   const tokens = $$('.tw', el).map((node) => ({
@@ -1098,6 +1162,7 @@ window.addEventListener('keydown', (e) => {
 
 deck.addEventListener('pointerdown', (e) => {
   if (e.pointerType === 'mouse' || transition || !activeEl) return;
+  if (e.target && e.target.closest && e.target.closest('button')) return;
   drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, axis: null, t0: performance.now() };
 });
 
