@@ -40,6 +40,7 @@ const iraqiPath = path.join(SRC, 'assets', 'iraqi_char.webp');
 const indianOnePath = path.join(SRC, 'assets', 'indian_one.webp');
 const indianTwoPath = path.join(SRC, 'assets', 'indian_two.webp');
 const alNassrPath = path.join(SRC, 'assets', 'al_nassr.png');
+const spoiledGirlPath = path.join(SRC, 'assets', 'spoiled_girl.webp');
 
 const assets = {
   hero: fileToDataUri(heroPath, 'image/jpeg'),
@@ -52,6 +53,7 @@ const assets = {
   indianOne: fileToDataUri(indianOnePath, 'image/webp'),
   indianTwo: fileToDataUri(indianTwoPath, 'image/webp'),
   alNassr: fileToDataUri(alNassrPath, 'image/png'),
+  spoiledGirl: fileToDataUri(spoiledGirlPath, 'image/webp'),
 };
 const assetsJs = JSON.stringify(assets).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 
