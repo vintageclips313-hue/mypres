@@ -5,10 +5,10 @@
 
 export default function App() {
   return (
-    <main className="fixed inset-0 w-screen h-screen bg-[#f5efe5] overflow-hidden">
+    <main className="fixed inset-0 w-screen h-screen bg-[#040b18] overflow-hidden">
       <iframe
-        src="/fi-batnihi.html"
-        title="في بطنه"
+        src="/mathcodes.html"
+        title="العمليات الحسابية · رموز الرياضيات"
         className="w-full h-full border-0 block"
         allow="fullscreen; autoplay"
         allowFullScreen

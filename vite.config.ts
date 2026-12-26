@@ -13,8 +13,18 @@ export default defineConfig(() => {
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
       {
-        name: 'copy-unbundled-src-assets',
-        apply: 'build',
+        name: 'serve-and-copy-mathcodes-html',
+        configureServer(server): void {
+          server.middlewares.use('/mathcodes.html', (_req, res, next) => {
+            const filePath = path.resolve(__dirname, 'mathcodes.html');
+            if (!fs.existsSync(filePath)) {
+              next();
+              return;
+            }
+            res.setHeader('Content-Type', 'text/html; charset=utf-8');
+            res.end(fs.readFileSync(filePath));
+          });
+        },
         closeBundle(error?: Error): void {
           if (error) {
             return;
@@ -24,6 +34,10 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          const rootHtml = path.resolve(__dirname, 'mathcodes.html');
+          if (fs.existsSync(distDir) && fs.existsSync(rootHtml)) {
+            fs.copyFileSync(rootHtml, path.resolve(distDir, 'mathcodes.html'));
           }
         },
       },
